@@ -23,6 +23,7 @@ bottom:-20px;
 font-size:18px;
 animation:float 10s linear infinite;
 opacity:.6;
+pointer-events:none;
 }
 @keyframes float{
 0%{transform:translateY(0);opacity:0}
@@ -202,6 +203,7 @@ Official cute invite from your <b>best friend</b> Himanshu 💌
 
 <div class="book">
 
+<!-- PAGE 1 -->
 <div class="page active" id="page1">
 
 <h2>Our story – 2024 💗</h2>
@@ -224,6 +226,7 @@ And just like that… 2024 ended with many small memories.
 
 </div>
 
+<!-- PAGE 2 -->
 <div class="page" id="page2">
 
 <h2>Our story – 2025 💕</h2>
@@ -242,6 +245,7 @@ And we spent very simple but happy time together.
 
 </div>
 
+<!-- PAGE 3 -->
 <div class="page" id="page3">
 
 <h2>2025 – Just us 💖</h2>
@@ -250,6 +254,27 @@ And we spent very simple but happy time together.
 No big plans.<br>
 No big promises.<br>
 Only comfort, time and small happiness together.
+</div>
+
+<button class="nextBtn" onclick="nextPage()">Next ➜</button>
+
+</div>
+
+<!-- PAGE 4 (NEW – 2026) -->
+<div class="page" id="page4">
+
+<h2>2026 – A new year for us ✨💗</h2>
+
+<div class="story">
+A new year started…<br><br>
+
+Still the same us —  
+same comfort,  
+same small talks,  
+same silly smiles and quiet support for each other.<br><br>
+
+Not changing what we are —  
+just growing a little stronger as best friends in 2026.
 </div>
 
 <p class="footerName">Himanshu & Suman 💗</p>
@@ -275,16 +300,19 @@ noBtn.onmouseover=()=>{
 noBtn.style.transform=
 `translate(${Math.random()*120-60}px,${Math.random()*120-60}px)`;
 };
+
 openBookBtn.onclick=()=>{
 landing.style.display="none";
 bookWrap.style.display="flex";
 };
 
 let current=1;
+const totalPages=4;
+
 function nextPage(){
 document.getElementById("page"+current).classList.remove("active");
 current++;
-if(current>3)current=3;
+if(current>totalPages) current=totalPages;
 document.getElementById("page"+current).classList.add("active");
 }
 </script>
