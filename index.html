@@ -6,12 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,Segoe UI,sans-serif}
 
 body{
 min-height:100vh;
-background:
-radial-gradient(circle at top,#ffb3c1,#ff0033 60%,#8b0015 100%);
+background:radial-gradient(circle at top,#ffb3c1,#ff1744 55%,#8b0015 100%);
 color:#fff;
 overflow-x:hidden;
 }
@@ -20,53 +19,43 @@ overflow-x:hidden;
 .hearts span{
 position:fixed;
 bottom:-30px;
-font-size:24px;
+font-size:22px;
 animation:float 10s linear infinite;
-opacity:.8;
+opacity:.7;
 pointer-events:none;
-filter:drop-shadow(0 5px 10px rgba(0,0,0,.25));
+filter:drop-shadow(0 4px 10px rgba(0,0,0,.3));
 }
-
 @keyframes float{
-0%{transform:translateY(0) scale(.8);opacity:0}
-10%{opacity:.9}
+0%{transform:translateY(0) scale(.6);opacity:0}
+10%{opacity:.8}
 100%{transform:translateY(-120vh) scale(1.4);opacity:0}
 }
-
-/* sparkles */
-.sparkle{
-position:fixed;
-font-size:12px;
-animation:twinkle 3s infinite ease-in-out;
-opacity:.6;
-}
-
-@keyframes twinkle{
-0%,100%{opacity:.2;transform:scale(.8)}
-50%{opacity:1;transform:scale(1.3)}
-}
-
-/* landing */
 
 #landing{
 min-height:100vh;
 display:flex;
 justify-content:center;
 align-items:center;
-padding:20px;
+padding:22px;
 }
 
 .main-card{
-background:rgba(255,255,255,.15);
-backdrop-filter:blur(10px);
-border-radius:30px;
-padding:40px 30px;
+background:rgba(255,255,255,.18);
+backdrop-filter:blur(14px);
+border-radius:34px;
+padding:42px 30px;
 max-width:520px;
 width:100%;
 text-align:center;
-box-shadow:0 30px 80px rgba(0,0,0,.35);
-border:2px solid rgba(255,255,255,.25);
+box-shadow:0 40px 90px rgba(0,0,0,.45);
+border:2px solid rgba(255,255,255,.28);
 position:relative;
+animation:pop .7s ease;
+}
+
+@keyframes pop{
+from{transform:scale(.9);opacity:0}
+to{transform:scale(1);opacity:1}
 }
 
 .main-card:before{
@@ -81,6 +70,9 @@ font-size:20px;
 h1{
 font-size:34px;
 margin-bottom:10px;
+background:linear-gradient(90deg,#fff,#ffd1dc);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
 }
 
 .subtitle{
@@ -89,18 +81,16 @@ margin-bottom:22px;
 line-height:1.6;
 }
 
-.buttons{
-margin-top:12px;
-}
+.buttons{margin-top:10px}
 
 button{
 border:none;
 border-radius:50px;
-padding:14px 28px;
+padding:14px 30px;
 font-size:16px;
 cursor:pointer;
 margin:6px;
-transition:.2s;
+transition:.25s;
 }
 
 #yesBtn{
@@ -114,32 +104,36 @@ background:#fff;
 color:#c0001f;
 }
 
-button:hover{
-transform:translateY(-2px) scale(1.03);
-}
+button:hover{transform:translateY(-2px) scale(1.05)}
 
 .hidden{display:none}
 
-/* result card */
+/* heart burst */
+.burst{
+position:fixed;
+font-size:20px;
+animation:burst 1s ease forwards;
+pointer-events:none;
+}
+@keyframes burst{
+0%{transform:scale(.3);opacity:0}
+20%{opacity:1}
+100%{transform:translateY(-120px) scale(1.5);opacity:0}
+}
 
+/* result card */
 #result{
 margin-top:25px;
-background:rgba(255,255,255,.18);
+background:rgba(255,255,255,.2);
 border-radius:22px;
 padding:22px;
 text-align:left;
 position:relative;
+animation:fadeUp .6s ease;
 }
-
-#result:before{
-content:"💝💝💝";
-position:absolute;
-top:-14px;
-left:20px;
-}
-
-#result h2{
-margin-bottom:8px;
+@keyframes fadeUp{
+from{opacity:0;transform:translateY(10px)}
+to{opacity:1;transform:none}
 }
 
 #result ul{
@@ -156,7 +150,6 @@ color:#fff;
 }
 
 /* book */
-
 #bookWrap{
 display:none;
 min-height:100vh;
@@ -166,64 +159,58 @@ padding:22px;
 }
 
 .book{
-background:
-linear-gradient(180deg,#ff4b6e,#b80024);
-border-radius:34px;
-padding:38px 28px;
-max-width:850px;
+background:linear-gradient(180deg,#ff4b6e,#b80024);
+border-radius:36px;
+padding:40px 30px;
+max-width:880px;
 width:100%;
-box-shadow:0 40px 90px rgba(0,0,0,.4);
+box-shadow:0 45px 90px rgba(0,0,0,.5);
 border:2px solid rgba(255,255,255,.3);
 position:relative;
+animation:pop .7s ease;
 }
 
 .book:before{
 content:"💗 💕 💖 💘 💓 💝";
 position:absolute;
-top:10px;
+top:12px;
 right:18px;
 font-size:18px;
-opacity:.85;
+opacity:.9;
 }
 
-.page{
-display:none;
-animation:fade .6s ease;
-}
-
+.page{display:none;animation:fade .6s ease;}
 .page.active{display:block}
-
 @keyframes fade{
 from{opacity:0;transform:translateY(12px)}
 to{opacity:1;transform:none}
 }
 
-.book h2{
-margin-bottom:15px;
-}
-
-.story{
-line-height:1.9;
-font-size:16px;
-opacity:.97;
-}
+.story{line-height:1.9;font-size:16px}
 
 .nextBtn{
-margin-top:28px;
+margin-top:26px;
 background:#fff;
 color:#b80024;
 border-radius:40px;
-padding:12px 26px;
+padding:12px 28px;
 font-weight:600;
 }
 
-.footerName{
-margin-top:20px;
-font-weight:600;
-opacity:.95;
-}
+.footerName{margin-top:20px;font-weight:600}
 
-/* mobile */
+.dots{
+display:flex;
+justify-content:center;
+gap:8px;
+margin-bottom:14px;
+}
+.dots span{
+width:10px;height:10px;border-radius:50%;
+background:rgba(255,255,255,.4);
+}
+.dots span.active{background:#fff}
+
 @media(max-width:600px){
 h1{font-size:26px}
 .story{font-size:15px}
@@ -232,7 +219,6 @@ h1{font-size:26px}
 </head>
 <body>
 
-<!-- hearts -->
 <div class="hearts">
 <span style="left:5%">❤️</span>
 <span style="left:15%;animation-delay:1s">💖</span>
@@ -244,22 +230,11 @@ h1{font-size:26px}
 <span style="left:90%;animation-delay:2.5s">💝</span>
 </div>
 
-<!-- sparkles -->
-<div class="sparkle" style="top:12%;left:8%">✨</div>
-<div class="sparkle" style="top:18%;left:82%">✨</div>
-<div class="sparkle" style="top:45%;left:10%">✨</div>
-<div class="sparkle" style="top:60%;left:90%">✨</div>
-
-<!-- landing -->
-
 <div id="landing">
 <div class="main-card">
 
 <h1>Suman, will you be my Valentine? 💖</h1>
-
-<p class="subtitle">
-Official cute invite from your best friend Himanshu 💌
-</p>
+<p class="subtitle">Official cute invite from your best friend Himanshu 💌</p>
 
 <div class="buttons">
 <button id="yesBtn">YES 💖</button>
@@ -284,84 +259,63 @@ Official cute invite from your best friend Himanshu 💌
 <button id="openBookBtn">Read our story book 📖💗</button>
 
 </div>
-
 </div>
 </div>
-
-<!-- book -->
 
 <div id="bookWrap">
 <div class="book">
 
-<!-- PAGE 1 -->
+<div class="dots" id="dots">
+<span class="active"></span><span></span><span></span><span></span>
+</div>
+
 <div class="page active" id="page1">
 <h2>Our story – 2024 💗</h2>
-
 <div class="story">
 I saw you for the first time in <b>January 2024</b> 💕<br><br>
-
 Then in <b>March 2024</b>, you shared your Instagram with me.<br>
 Our conversations started — normal, soft and cute.<br><br>
-
 In office, we used to talk by writing on papers while sitting quietly.
 Sometimes we had lunch together.
 And you always kept all your chocolate wrappers in the side pocket of your bag.
 That small habit was very cute to me. 🥹🍫<br><br>
-
 And just like that… 2024 ended with many small memories.
 </div>
-
 <button class="nextBtn" onclick="nextPage()">Next ➜</button>
 </div>
 
-<!-- PAGE 2 -->
 <div class="page" id="page2">
 <h2>Our story – 2025 💕</h2>
-
 <div class="story">
 In 2025, we joined the same company together.<br><br>
-
 We started having lunch together.
 We talked during work and sometimes till late at night.
 We went shopping together at Sarojini Nagar.
 We gave each other cute little gifts.
 And we spent very simple but happy time together. ✨
 </div>
-
 <button class="nextBtn" onclick="nextPage()">Next ➜</button>
 </div>
 
-<!-- PAGE 3 -->
 <div class="page" id="page3">
 <h2>2025 – Just us 💖</h2>
-
 <div class="story">
 No big plans.<br>
 No big promises.<br>
 Only comfort, time and small happiness together. 🌸
 </div>
-
 <button class="nextBtn" onclick="nextPage()">Next ➜</button>
 </div>
 
-<!-- PAGE 4 -->
 <div class="page" id="page4">
 <h2>2026 – A new year for us ✨💗</h2>
-
 <div class="story">
 A new year started…<br><br>
-
-Still the same us —  
-same comfort,  
-same small talks,  
+Still the same us — same comfort, same small talks,
 same silly smiles and quiet support for each other.<br><br>
-
-Not changing what we are —  
-just growing a little stronger as best friends in 2026. 🤍
+Not changing what we are — just growing a little stronger as best friends in 2026. 🤍
 </div>
-
 <p class="footerName">Himanshu & Suman 💗</p>
-
 </div>
 
 </div>
@@ -374,15 +328,41 @@ const result=document.getElementById("result");
 const openBookBtn=document.getElementById("openBookBtn");
 const landing=document.getElementById("landing");
 const bookWrap=document.getElementById("bookWrap");
+const dots=document.querySelectorAll("#dots span");
+
+let noCount=0;
 
 yesBtn.onclick=()=>{
 result.classList.remove("hidden");
+heartBurst();
 };
 
-noBtn.onmouseover=()=>{
+noBtn.onclick=()=>{
+noCount++;
+
+if(noCount===1){
+alert("😜 Think about it again… thoda sa soch lo!");
+}else if(noCount===2){
+alert("🙈 Wapas se soch lo… itni jaldi NO bol diya?");
+}else{
+alert("😂 Haan bol de na… kitna bhaav khayegi!");
+}
+
 noBtn.style.transform=
-`translate(${Math.random()*120-60}px,${Math.random()*120-60}px)`;
+`translate(${Math.random()*140-70}px,${Math.random()*140-70}px)`;
 };
+
+function heartBurst(){
+for(let i=0;i<12;i++){
+let h=document.createElement("div");
+h.className="burst";
+h.innerText=["❤️","💖","💘","💗"][Math.floor(Math.random()*4)];
+h.style.left=(window.innerWidth/2+Math.random()*80-40)+"px";
+h.style.top=(window.innerHeight/2)+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),1000);
+}
+}
 
 openBookBtn.onclick=()=>{
 landing.style.display="none";
@@ -394,9 +374,11 @@ const totalPages=4;
 
 function nextPage(){
 document.getElementById("page"+current).classList.remove("active");
+dots[current-1].classList.remove("active");
 current++;
 if(current>totalPages) current=totalPages;
 document.getElementById("page"+current).classList.add("active");
+dots[current-1].classList.add("active");
 }
 </script>
 
